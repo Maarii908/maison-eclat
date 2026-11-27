@@ -1,0 +1,7 @@
+<ol class="steps" aria-label="Étapes de la commande">
+    {% for numero, libelle in {1: 'Panier', 2: 'Livraison & paiement', 3: 'Confirmation'} %}
+        <li class="{{ numero < etape ? 'is-done' : (numero == etape ? 'is-current' : '') }}" {% if numero == etape %}aria-current="step"{% endif %}>
+            <span>{{ numero }}</span>{{ libelle }}
+        </li>
+    {% endfor %}
+</ol>

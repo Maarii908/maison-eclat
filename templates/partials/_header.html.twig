@@ -1,0 +1,52 @@
+{% set accueil = path('app_home') %}
+<div class="announcement">
+    UNE BEAUTÉ QUI VOUS RESSEMBLE · LIVRAISON OFFERTE DÈS 50 €
+</div>
+
+<header class="site-header" id="siteHeader">
+    <div class="header-main">
+
+        <a href="{{ accueil }}" class="brand" aria-label="Maison Éclat, accueil">
+            {{ include('partials/_logo.html.twig') }}
+            <span>
+                <span class="brand-name">Maison Éclat</span>
+                <span class="brand-tagline">Beauté · Soin · Éclat</span>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="{{ accueil }}">Accueil</a>
+            <a href="{{ accueil }}#categories">Nos univers</a>
+            <a href="{{ path('produit_index') }}">Nos produits</a>
+        </nav>
+
+        <div class="header-actions">
+            {% if app.user %}
+                <a class="account-link" href="{{ path('compte_index') }}" aria-label="Mon compte">
+                    <span class="account-avatar" aria-hidden="true">{{ app.user.initiales }}</span>
+                    <span class="account-link-label">Mon compte</span>
+                </a>
+            {% else %}
+                <a class="account-link" href="{{ path('app_connexion') }}">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+                    </svg>
+                    <span class="account-link-label">Connexion</span>
+                </a>
+            {% endif %}
+
+            <button type="button" class="cart-button" id="openCart" aria-label="Ouvrir le panier">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none"
+                    stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/>
+                    <circle cx="10" cy="20" r="1"/>
+                    <circle cx="18" cy="20" r="1"/>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </div>
+</header>

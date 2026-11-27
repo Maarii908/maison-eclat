@@ -8,7 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartItems = document.getElementById('cartItems');
     const cartCount = document.getElementById('cartCount');
     const cartTotal = document.getElementById('cartTotal');
-    const validateCartButton = document.getElementById('validateCart');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    // Petit message en bas de l'écran
+    function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    }
 
     if (!cartPanel || !cartItems) {
         console.error('Le popup du panier est introuvable.');
@@ -22,6 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
         decrease: cartPanel.dataset.decreaseUrl,
         remove: cartPanel.dataset.removeUrl
     };
+
+    const strapiUrl = cartPanel.dataset.strapiUrl || 'http://localhost:1337';
 
     // Formater les prix en euros
     function formatPrice(value) {
@@ -92,7 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 0)
         );
 
-        cartCount.textContent = nombreArticles;
+        if (String(nombreArticles) !== cartCount.textContent) {
+            cartCount.textContent = nombreArticles;
+            cartCount.classList.remove('is-bumping');
+            void cartCount.offsetWidth; // relance l'animation
+            cartCount.classList.add('is-bumping');
+        }
 
         cartTotal.textContent = formatPrice(panier.total);
 
@@ -117,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 image.src = produit.image.startsWith('http')
                     ? produit.image
-                    : `http://localhost:1337${produit.image}`;
+                    : `${strapiUrl}${produit.image}`;
 
                 image.alt = produit.titre || 'Produit beauté';
                 image.loading = 'lazy';
@@ -245,6 +262,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 renderCart(response);
                 openCart();
+                showToast(response.message || 'Produit ajouté au panier.');
+
+                addButton.classList.add('is-added');
+                const label = addButton.textContent;
+                addButton.textContent = 'Ajouté ✓';
+                setTimeout(() => {
+                    addButton.classList.remove('is-added');
+                    addButton.textContent = label;
+                }, 1600);
 
             } catch (error) {
                 console.error('Erreur lors de l’ajout :', error);
@@ -293,15 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } finally {
             actionButton.disabled = false;
-        }
-    });
-
-    // Le bouton de validation ouvre la page panier complète
-    validateCartButton?.addEventListener('click', () => {
-        const pageUrl = cartPanel.dataset.pageUrl;
-
-        if (pageUrl) {
-            window.location.href = pageUrl;
         }
     });
 

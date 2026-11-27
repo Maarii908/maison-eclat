@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/boutique.css') }}">
+{% endblock %}
+
+{% block body %}
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    {{ include('partials/_header.html.twig') }}
+
+    <main id="contenu">
+        {{ include('partials/_flashes.html.twig') }}
+        {% block main %}{% endblock %}
+    </main>
+
+    {{ include('partials/_footer.html.twig') }}
+    {{ include('partials/_panier_popup.html.twig') }}
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+{% endblock %}

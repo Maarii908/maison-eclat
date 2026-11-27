@@ -1,41 +1,82 @@
+{% extends 'layout.html.twig' %}
 
-{% extends 'base.html.twig' %}
+{% block title %}Mon panier — Maison Éclat{% endblock %}
 
-{% block title %}Mon panier - Maison Éclat{% endblock %}
-
-{% block body %}
-<section class="container" style="padding: 60px 20px;">
-    <h1>Mon panier</h1>
-
-    {% for message in app.flashes('success') %}
-        <p style="color: green;">{{ message }}</p>
-    {% endfor %}
-
-    {% for message in app.flashes('error') %}
-        <p style="color: red;">{{ message }}</p>
-    {% endfor %}
+{% block main %}
+<section class="page-shell">
+    <header class="page-heading reveal">
+        <span class="eyebrow">Votre sélection</span>
+        <h1>Mon panier</h1>
+        {{ include('commande/_etapes.html.twig', {etape: 1}) }}
+    </header>
 
     {% if produitsPanier is empty %}
-        <p>Votre panier est vide.</p>
-        <a href="{{ path('app_home') }}">Continuer mes achats</a>
+        <div class="empty-state reveal">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/>
+                <circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+            </svg>
+            <p>Votre panier est vide pour le moment.</p>
+            <a class="button" href="{{ path('app_home') }}#produits">Découvrir la collection</a>
+        </div>
     {% else %}
-        {% for produit in produitsPanier %}
-            <article style="display: flex; gap: 20px; align-items: center; margin: 25px 0;">
-                <div>
-                    <h3>{{ produit.titre|default('Produit beauté') }}</h3>
-                    <p>Prix unitaire : {{ (produit.prix|default(0))|number_format(2, ',', ' ') }} €</p>
-                    <p>Quantité : {{ produit.quantite }}</p>
-                    <p>Sous-total : {{ produit.sousTotal|number_format(2, ',', ' ') }} €</p>
+        <div class="checkout-grid">
+            <div class="panel reveal">
+                {% for produit in produitsPanier %}
+                    <article class="line-item">
+                        {% if produit.image %}
+                            <img class="line-item-image" src="{{ produit.image starts with 'http' ? produit.image : strapi_public_url ~ produit.image }}" alt="" loading="lazy">
+                        {% else %}
+                            <span class="line-item-image line-item-image--vide" aria-hidden="true"></span>
+                        {% endif %}
 
-                    <form method="post" action="{{ path('panier_supprimer', {documentId: produit.documentId}) }}">
-                        <button type="submit">Supprimer</button>
-                    </form>
-                </div>
-            </article>
-        {% endfor %}
+                        <div class="line-item-info">
+                            <h3>{{ produit.titre }}</h3>
+                            <p>{{ produit.prix|number_format(2, ',', ' ') }} € l’unité</p>
 
-        <h2>Total : {{ total|number_format(2, ',', ' ') }} €</h2>
-        <a href="{{ path('app_home') }}">Continuer mes achats</a>
+                            <div class="qty">
+                                <form method="post" action="{{ path('panier_diminuer', {documentId: produit.documentId}) }}">
+                                    <button type="submit" aria-label="Diminuer la quantité de {{ produit.titre }}">−</button>
+                                </form>
+                                <span aria-label="Quantité">{{ produit.quantite }}</span>
+                                <form method="post" action="{{ path('panier_ajouter', {documentId: produit.documentId}) }}">
+                                    <button type="submit" aria-label="Augmenter la quantité de {{ produit.titre }}">+</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="line-item-end">
+                            <strong>{{ produit.sousTotal|number_format(2, ',', ' ') }} €</strong>
+                            <form method="post" action="{{ path('panier_supprimer', {documentId: produit.documentId}) }}">
+                                <button type="submit" class="link-button">Retirer</button>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <aside class="panel summary reveal" style="--delai: 120ms">
+                <h2>Récapitulatif</h2>
+                <dl class="summary-lines">
+                    <div><dt>Articles ({{ nombreArticles }})</dt><dd>{{ total|number_format(2, ',', ' ') }} €</dd></div>
+                    <div><dt>Livraison</dt><dd>{{ total >= 50 ? 'Offerte' : 'Calculée à l’étape suivante' }}</dd></div>
+                </dl>
+                {% if total < 50 %}
+                    {% set reste = 50 - total %}
+                    <div class="free-shipping">
+                        <p>Plus que <strong>{{ reste|number_format(2, ',', ' ') }} €</strong> pour la livraison offerte.</p>
+                        <span class="free-shipping-bar"><span style="width: {{ (total / 50 * 100)|round }}%"></span></span>
+                    </div>
+                {% endif %}
+                <div class="summary-total"><span>Total</span><span>{{ total|number_format(2, ',', ' ') }} €</span></div>
+
+                <a class="button button--block" href="{{ path('commande_index') }}">Passer commande</a>
+                {% if not app.user %}
+                    <p class="summary-note">Connexion ou création de compte à l’étape suivante.</p>
+                {% endif %}
+                <a class="text-link" href="{{ path('app_home') }}#produits">← Continuer mes achats</a>
+            </aside>
+        </div>
     {% endif %}
 </section>
 {% endblock %}

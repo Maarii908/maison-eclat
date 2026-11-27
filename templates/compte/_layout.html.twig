@@ -1,0 +1,44 @@
+{% extends 'layout.html.twig' %}
+
+{% set route = app.request.attributes.get('_route') %}
+{% set icones = {
+    compte_index: '<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+    compte_commandes: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+    compte_informations: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    app_deconnexion: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/>'
+} %}
+{% set liens = {
+    compte_index: 'Tableau de bord',
+    compte_commandes: 'Mes commandes',
+    compte_informations: 'Mes informations',
+    app_deconnexion: 'Se déconnecter'
+} %}
+
+{% block main %}
+<section class="page-shell account">
+    <nav class="account-nav reveal" aria-label="Pages du compte">
+        <div class="account-card">
+            <span class="account-card-avatar" aria-hidden="true">{{ app.user.initiales }}</span>
+            <div>
+                <p class="account-card-name">{{ app.user.nomComplet }}</p>
+                <p class="account-card-since">Membre depuis {{ app.user.creeLe|format_date(pattern: 'MMMM yyyy', locale: 'fr') }}</p>
+            </div>
+        </div>
+        <ul>
+            {% for nomRoute, libelle in liens %}
+                {% set actif = route == nomRoute or (nomRoute == 'compte_commandes' and route == 'compte_commande') %}
+                <li>
+                    <a href="{{ path(nomRoute) }}" {% if actif %}aria-current="page"{% endif %} class="{{ nomRoute == 'app_deconnexion' ? 'is-logout' : '' }}">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icones[nomRoute]|raw }}</svg>
+                        <span>{{ libelle }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <div class="account-content reveal" style="--delai: 100ms">
+        {% block compte %}{% endblock %}
+    </div>
+</section>
+{% endblock %}

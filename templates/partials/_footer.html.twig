@@ -1,0 +1,41 @@
+{% set accueil = path('app_home') %}
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <div>
+            <a href="{{ accueil }}" class="footer-brand-logo" aria-label="Maison Éclat, accueil">
+                {{ include('partials/_logo.html.twig', {couleur: '#c6a77f'}) }}
+                <span>
+                    <span class="brand-name">Maison Éclat</span>
+                    <span class="brand-tagline">Beauté · Soin · Éclat</span>
+                </span>
+            </a>
+
+            <p>
+                Votre univers beauté, entre élégance, douceur
+                et plaisir de prendre soin de soi.
+            </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Navigation de pied de page">
+            <a href="{{ accueil }}">Accueil</a>
+            <a href="{{ accueil }}#categories">Nos univers</a>
+            <a href="{{ path('produit_index') }}">Nos produits</a>
+            {% if app.user %}
+                <a href="{{ path('compte_commandes') }}">Mes commandes</a>
+                <a href="{{ path('compte_index') }}">Mon compte</a>
+            {% else %}
+                <a href="{{ path('app_connexion') }}">Se connecter</a>
+                <a href="{{ path('app_inscription') }}">Créer un compte</a>
+            {% endif %}
+        </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© {{ "now"|date("Y") }} Maison Éclat</span>
+        <span>Une beauté qui vous ressemble.</span>
+    </div>
+
+</footer>

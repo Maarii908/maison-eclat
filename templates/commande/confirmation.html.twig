@@ -1,0 +1,35 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Merci pour votre commande — Maison Éclat{% endblock %}
+
+{% block main %}
+<section class="page-shell page-shell--narrow">
+    <header class="page-heading">
+        {{ include('commande/_etapes.html.twig', {etape: 3}) }}
+    </header>
+
+    <div class="panel confirmation hero-animate">
+        <svg class="confirmation-check" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="none"/>
+            <path d="M15 27l7 7 15-16" fill="none"/>
+        </svg>
+        <span class="eyebrow">Commande confirmée</span>
+        <h1>Merci {{ app.user.prenom }} !</h1>
+        <p>
+            Votre commande <strong>{{ commande.reference }}</strong> est bien enregistrée.
+            {% if commande.modeLivraison == 'retrait' %}
+                Nous vous prévenons dès qu’elle vous attend en boutique.
+            {% else %}
+                Elle sera préparée avec soin et expédiée très vite.
+            {% endif %}
+        </p>
+
+        {{ include('compte/_commande_detail.html.twig') }}
+
+        <div class="confirmation-actions">
+            <a class="button" href="{{ path('compte_commande', {reference: commande.reference}) }}">Suivre ma commande</a>
+            <a class="button button--ghost" href="{{ path('app_home') }}#produits">Continuer mes achats</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

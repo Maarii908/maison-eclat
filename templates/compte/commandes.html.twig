@@ -1,0 +1,44 @@
+{% extends 'compte/_layout.html.twig' %}
+
+{% block title %}Mes commandes — Maison Éclat{% endblock %}
+
+{% block compte %}
+    <div class="account-hello">
+        <span class="eyebrow">Historique</span>
+        <h1>Mes commandes</h1>
+    </div>
+
+    {% if commandes is empty %}
+        <article class="panel account-last account-last--empty">
+            <p>Vous n’avez pas encore passé de commande.</p>
+            <a class="button" href="{{ path('app_home') }}#produits">Découvrir la collection</a>
+        </article>
+    {% else %}
+        <div class="orders-table panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Commande</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Articles</th>
+                        <th scope="col" class="num">Total</th>
+                        <th scope="col"><span class="visually-hidden">Détail</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td data-label="Commande"><strong>{{ commande.reference }}</strong></td>
+                            <td data-label="Date">{{ commande.creeLe|format_date('medium', locale: 'fr') }}</td>
+                            <td data-label="Statut">{{ include('compte/_statut.html.twig') }}</td>
+                            <td data-label="Articles">{{ commande.nombreArticles }}</td>
+                            <td data-label="Total" class="num">{{ commande.total|number_format(2, ',', ' ') }} €</td>
+                            <td><a class="text-link" href="{{ path('compte_commande', {reference: commande.reference}) }}">Voir ↗</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

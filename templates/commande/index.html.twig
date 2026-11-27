@@ -1,0 +1,99 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Finaliser ma commande — Maison Éclat{% endblock %}
+
+{% block main %}
+<section class="page-shell">
+    <header class="page-heading reveal">
+        <span class="eyebrow">Commande</span>
+        <h1>Livraison &amp; paiement</h1>
+        {{ include('commande/_etapes.html.twig', {etape: 2}) }}
+    </header>
+
+    {{ form_start(form, {attr: {class: 'checkout-grid', novalidate: 'novalidate', 'data-checkout': ''}}) }}
+        <div class="checkout-main">
+            {{ form_errors(form) }}
+
+            <fieldset class="panel reveal">
+                <legend><span class="panel-number">1</span>Vos coordonnées</legend>
+                <div class="form-row">
+                    {{ form_row(form.nomLivraison) }}
+                    {{ form_row(form.telephone) }}
+                </div>
+                <p class="field-help">Commande associée à {{ app.user.email }}.</p>
+            </fieldset>
+
+            <fieldset class="panel reveal">
+                <legend><span class="panel-number">2</span>Mode de livraison</legend>
+                <div class="choice-cards">
+                    {% for choix in form.modeLivraison %}
+                        {% set mode = choix.vars.value %}
+                        <label class="choice-card" for="{{ choix.vars.id }}">
+                            {{ form_widget(choix, {attr: {'data-frais': fraisParMode[mode]}}) }}
+                            <span class="choice-card-body">
+                                <strong>{{ choix.vars.label }}</strong>
+                                <span>{{ fraisParMode[mode] == 0 ? 'Offerte' : fraisParMode[mode]|number_format(2, ',', ' ') ~ ' €' }}</span>
+                            </span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {% if sousTotal < seuilLivraisonOfferte %}
+                    <p class="field-help">Livraison standard offerte dès {{ seuilLivraisonOfferte|number_format(0) }} € d’achat.</p>
+                {% endif %}
+
+                <div class="address-fields" data-address-fields>
+                    {{ form_row(form.adresseLivraison) }}
+                    <div class="form-row">
+                        {{ form_row(form.codePostalLivraison) }}
+                        {{ form_row(form.villeLivraison) }}
+                    </div>
+                    {{ form_row(form.enregistrerAdresse) }}
+                </div>
+                <p class="pickup-info" data-pickup-info hidden>
+                    Votre commande vous attendra en boutique sous 48 h. Nous vous prévenons dès qu’elle est prête.
+                </p>
+            </fieldset>
+
+            <fieldset class="panel reveal">
+                <legend><span class="panel-number">3</span>Paiement</legend>
+                <div class="choice-cards choice-cards--2">
+                    {% for choix in form.modePaiement %}
+                        <label class="choice-card" for="{{ choix.vars.id }}">
+                            {{ form_widget(choix) }}
+                            <span class="choice-card-body"><strong>{{ choix.vars.label }}</strong></span>
+                        </label>
+                    {% endfor %}
+                </div>
+                <p class="demo-note">Projet de formation : aucun paiement réel n’est demandé ni enregistré.</p>
+                {{ form_row(form.note) }}
+            </fieldset>
+        </div>
+
+        <aside class="panel summary summary--sticky reveal" style="--delai: 120ms">
+            <h2>Votre commande</h2>
+            <ul class="summary-items">
+                {% for produit in produitsPanier %}
+                    <li>
+                        {% if produit.image %}
+                            <span class="summary-thumb">
+                                <img src="{{ produit.image starts with 'http' ? produit.image : strapi_public_url ~ produit.image }}" alt="" loading="lazy">
+                                <span class="summary-qty">{{ produit.quantite }}</span>
+                            </span>
+                        {% endif %}
+                        <span class="summary-name">{{ produit.titre }}</span>
+                        <span>{{ produit.sousTotal|number_format(2, ',', ' ') }} €</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <dl class="summary-lines">
+                <div><dt>Sous-total</dt><dd data-sous-total="{{ sousTotal }}">{{ sousTotal|number_format(2, ',', ' ') }} €</dd></div>
+                <div><dt>Livraison</dt><dd data-frais-affiche>—</dd></div>
+            </dl>
+            <div class="summary-total"><span>Total</span><span data-total-affiche>{{ sousTotal|number_format(2, ',', ' ') }} €</span></div>
+
+            <button type="submit" class="button button--block">Valider ma commande</button>
+            <a class="text-link" href="{{ path('panier_index') }}">← Modifier mon panier</a>
+        </aside>
+    {{ form_end(form) }}
+</section>
+{% endblock %}

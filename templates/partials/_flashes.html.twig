@@ -1,0 +1,11 @@
+{% set messages = app.flashes(['success', 'error']) %}
+{% if messages.success is not empty or messages.error is not empty %}
+    <div class="flashes">
+        {% for message in messages.success %}
+            <p class="flash flash--success" role="status">{{ message }}</p>
+        {% endfor %}
+        {% for message in messages.error %}
+            <p class="flash flash--error" role="alert">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}

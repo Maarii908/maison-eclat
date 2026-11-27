@@ -1,0 +1,51 @@
+{% extends 'layout.html.twig' %}
+
+{% set titreCategorie = categorieActive ? categories[categorieActive].nom : 'Tous nos produits' %}
+
+{% block title %}{{ titreCategorie }} — Maison Éclat{% endblock %}
+
+{% block main %}
+<section class="shop-hero">
+    <div class="shop-hero-copy hero-animate">
+        <span class="eyebrow">La boutique</span>
+        <h1>{{ titreCategorie }}</h1>
+        <p>Soins du visage, maquillage et soins du corps : composez votre rituel beauté parmi nos essentiels.</p>
+    </div>
+</section>
+
+<section class="shop">
+    <div class="shop-toolbar reveal">
+        <nav class="filter-chips" aria-label="Filtrer par univers">
+            <a href="{{ path('produit_index', {tri: tri}) }}" {% if not categorieActive %}aria-current="page"{% endif %}>
+                Tout <span>{{ total }}</span>
+            </a>
+            {% for categorie in categories %}
+                <a href="{{ path('produit_index', {categorie: categorie.slug, tri: tri}) }}" {% if categorieActive == categorie.slug %}aria-current="page"{% endif %}>
+                    {{ categorie.nom }} <span>{{ categorie.nombre }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <form class="sort" method="get" action="{{ path('produit_index') }}" data-auto-submit>
+            {% if categorieActive %}<input type="hidden" name="categorie" value="{{ categorieActive }}">{% endif %}
+            <label for="tri">Trier par</label>
+            <select id="tri" name="tri">
+                {% for valeur, libelle in tris %}
+                    <option value="{{ valeur }}" {{ valeur == tri ? 'selected' }}>{{ libelle }}</option>
+                {% endfor %}
+            </select>
+            <noscript><button type="submit" class="link-button">OK</button></noscript>
+        </form>
+    </div>
+
+    <p class="shop-count">{{ produits|length }} produit{{ produits|length > 1 ? 's' }}</p>
+
+    <div class="products products--shop">
+        {% for produit in produits %}
+            {{ include('produit/_carte.html.twig', {delai: (loop.index0 % 3) * 90}) }}
+        {% else %}
+            <p class="products-empty">Les produits ne sont pas disponibles pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

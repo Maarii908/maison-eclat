@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>document.documentElement.classList.add('js');</script>
+        <title>{% block title %}Maison Éclat{% endblock %}</title>
+        <meta name="description" content="{% block description %}Maison Éclat, des essentiels beauté et des rituels de soin soigneusement sélectionnés.{% endblock %}">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><g fill=%22none%22 stroke=%22%2396754b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22><path d=%22M24 4C19 11 19 16 24 20C29 16 29 11 24 4Z%22/><path d=%22M24 20C17 14 12 15 11 21C16 26 21 25 24 20Z%22/><path d=%22M24 20C31 14 36 15 37 21C32 26 27 25 24 20Z%22/><path d=%22M24 20C18 25 18 31 24 35C30 31 30 25 24 20Z%22/><path d=%22M24 35L24 43%22/></g></svg>">
         {% block stylesheets %}
         {% endblock %}
 
@@ -18,7 +21,7 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
+    <body class="{% block body_class %}{% endblock %}">
         {% block body %}{% endblock %}
     </body>
 </html>

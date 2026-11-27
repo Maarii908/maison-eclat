@@ -7,6 +7,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Valeurs par défaut (le fichier .env n'est pas versionné)
+    env(STRAPI_URL): 'http://host.docker.internal:1337'
+    env(STRAPI_PUBLIC_URL): 'http://localhost:1337'
 
 services:
     # default configuration for services in *this* file

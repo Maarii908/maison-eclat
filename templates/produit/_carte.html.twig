@@ -1,0 +1,37 @@
+{# Carte produit (accueil, liste des produits, suggestions). Variables : produit, delai #}
+{% set photo = produit.images|default([])|first %}
+{% set lien = path('produit_show', {documentId: produit.documentId}) %}
+
+<article class="product-card reveal" style="--delai: {{ delai|default(0) }}ms" data-categorie="{{ produit.categorieSlug }}">
+
+    <a class="product-image" href="{{ lien }}" tabindex="-1" aria-hidden="true">
+        {% if photo and photo.url is defined %}
+            <img src="{{ photo.url starts with 'http' ? photo.url : strapi_public_url ~ photo.url }}" alt="" loading="lazy">
+        {% else %}
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85" alt="" loading="lazy">
+        {% endif %}
+        <span class="product-tag">{{ produit.categorieNom }}</span>
+    </a>
+
+    <div class="product-info">
+        <span class="product-category">{{ produit.categorieNom }}</span>
+
+        <h3><a href="{{ lien }}">{{ produit.titre|default('Produit beauté') }}</a></h3>
+
+        <p class="product-description">
+            {{ produit.description|default('Découvrez cet essentiel beauté.') }}
+        </p>
+
+        <div class="product-bottom">
+            <span class="price">{{ produit.prix|default(0)|number_format(2, ',', ' ') }} €</span>
+            <a href="{{ lien }}" class="product-link">En savoir plus ↗</a>
+        </div>
+
+        <div class="product-actions">
+            <button type="button" class="add-cart-button" data-document-id="{{ produit.documentId }}"
+                aria-label="Ajouter {{ produit.titre|default('ce produit') }} au panier">
+                Ajouter au panier
+            </button>
+        </div>
+    </div>
+</article>

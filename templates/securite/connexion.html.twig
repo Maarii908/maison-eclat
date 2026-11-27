@@ -1,0 +1,73 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}{{ onglet == 'inscription' ? 'Créer un compte' : 'Connexion' }} — Maison Éclat{% endblock %}
+
+{% block main %}
+<section class="auth">
+    <div class="auth-visual" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=80" alt="">
+        <div class="auth-visual-copy">
+            <span class="eyebrow">Espace cliente</span>
+            <p>Retrouvez vos commandes, vos adresses et vos rituels préférés en un seul endroit.</p>
+        </div>
+    </div>
+
+    <div class="auth-card hero-animate" data-tabs>
+        <span class="eyebrow">Mon compte</span>
+        <h1>Bienvenue chez Maison Éclat</h1>
+
+        <div class="tabs" role="tablist" aria-label="Connexion ou inscription">
+            <button type="button" role="tab" id="tab-connexion" aria-controls="panel-connexion"
+                aria-selected="{{ onglet == 'connexion' ? 'true' : 'false' }}" data-tab="connexion">Se connecter</button>
+            <button type="button" role="tab" id="tab-inscription" aria-controls="panel-inscription"
+                aria-selected="{{ onglet == 'inscription' ? 'true' : 'false' }}" data-tab="inscription">Créer un compte</button>
+        </div>
+
+        {# Connexion : géré par le pare-feu Symfony (form_login) #}
+        <div class="tab-panel" role="tabpanel" id="panel-connexion" aria-labelledby="tab-connexion" {{ onglet != 'connexion' ? 'hidden' }}>
+            {% if erreur %}
+                <p class="flash flash--error" role="alert">
+                    {{ erreur.messageKey == 'Invalid credentials.' ? 'Adresse e-mail ou mot de passe incorrect.' : erreur.messageKey|trans(erreur.messageData, 'security') }}
+                </p>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_connexion') }}" class="form">
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" value="{{ dernierEmail }}" autocomplete="email" required autofocus>
+                </div>
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Afficher le mot de passe">Afficher</button>
+                    </div>
+                </div>
+                <div class="field field--checkbox">
+                    <input type="checkbox" id="remember_me" name="_remember_me">
+                    <label for="remember_me">Se souvenir de moi</label>
+                </div>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button type="submit" class="button button--block">Se connecter</button>
+            </form>
+            <p class="auth-switch">Pas encore de compte ? <a href="{{ path('app_inscription') }}" data-tab-link="inscription">Créer un compte</a></p>
+        </div>
+
+        {# Inscription #}
+        <div class="tab-panel" role="tabpanel" id="panel-inscription" aria-labelledby="tab-inscription" {{ onglet != 'inscription' ? 'hidden' }}>
+            {{ form_start(inscription, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+                {{ form_errors(inscription) }}
+                <div class="form-row">
+                    {{ form_row(inscription.prenom) }}
+                    {{ form_row(inscription.nom) }}
+                </div>
+                {{ form_row(inscription.email) }}
+                {{ form_row(inscription.motDePasse) }}
+                {{ form_row(inscription.accepteConditions) }}
+                <button type="submit" class="button button--block">Créer mon compte</button>
+            {{ form_end(inscription) }}
+            <p class="auth-switch">Déjà un compte ? <a href="{{ path('app_connexion') }}" data-tab-link="connexion">Se connecter</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

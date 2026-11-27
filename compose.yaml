@@ -21,10 +21,11 @@ services:
     volumes:
       - .:/app
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       APP_ENV: dev
-      DATABASE_URL: "postgresql://app:ChangeMe%21@database:5432/app?serverVersion=16&charset=utf8"
+      APP_SECRET: maison-eclat-secret-de-developpement
+      DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=16&charset=utf8"
       MAILER_DSN: "smtp://mailer:1025"
     depends_on:
       database:

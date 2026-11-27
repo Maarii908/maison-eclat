@@ -1,0 +1,46 @@
+{# Fond sombre derrière le popup #}
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+
+{# Popup du panier relié aux routes Symfony #}
+<aside
+    class="cart-panel"
+    id="cartPanel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartTitle"
+    aria-hidden="true"
+    data-page-url="{{ path('panier_index') }}"
+    data-content-url="{{ path('panier_contenu') }}"
+    data-add-url="{{ path('panier_ajouter', {documentId: 'DOCUMENT_ID'}) }}"
+    data-decrease-url="{{ path('panier_diminuer', {documentId: 'DOCUMENT_ID'}) }}"
+    data-remove-url="{{ path('panier_supprimer', {documentId: 'DOCUMENT_ID'}) }}"
+    data-strapi-url="{{ strapi_public_url }}"
+>
+
+    <div class="cart-header">
+        <h2 id="cartTitle">Mon panier</h2>
+
+        <button type="button" class="cart-close" id="closeCart" aria-label="Fermer le panier">
+            &times;
+        </button>
+    </div>
+
+    <div class="cart-items" id="cartItems" aria-live="polite">
+        <p class="cart-empty">Votre panier est vide.</p>
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">0,00 €</span>
+        </div>
+
+        <a class="cart-validate" href="{{ path('commande_index') }}" id="checkoutLink">
+            Passer commande
+        </a>
+        <a class="cart-secondary" href="{{ path('panier_index') }}">Voir le panier</a>
+
+    </div>
+
+</aside>

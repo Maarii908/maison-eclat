@@ -1,0 +1,71 @@
+{% extends 'layout.html.twig' %}
+
+{% set photos = produit.images|default([]) %}
+
+{% block title %}{{ produit.titre }} — Maison Éclat{% endblock %}
+{% block description %}{{ produit.description|default('Un essentiel beauté Maison Éclat.') }}{% endblock %}
+
+{% block main %}
+<section class="page-shell">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('produit_index') }}">Produits</a>
+        {% if produit.categorieSlug %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('produit_index', {categorie: produit.categorieSlug}) }}">{{ produit.categorieNom }}</a>
+        {% endif %}
+    </nav>
+
+    <div class="product-detail">
+        <div class="product-detail-media hero-animate-image">
+            {% set photo = photos|first %}
+            {% if photo and photo.url is defined %}
+                <img src="{{ photo.url starts with 'http' ? photo.url : strapi_public_url ~ photo.url }}" alt="{{ produit.titre }}">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="{{ produit.titre }}">
+            {% endif %}
+        </div>
+
+        <div class="product-detail-info hero-animate">
+            <span class="eyebrow">{{ produit.categorieNom }}</span>
+            <h1>{{ produit.titre }}</h1>
+            <p class="product-detail-price">{{ produit.prix|default(0)|number_format(2, ',', ' ') }} €</p>
+            <p class="product-detail-description">{{ produit.description|default('Un essentiel beauté sélectionné avec soin.') }}</p>
+
+            <button type="button" class="button button--block add-cart-button" data-document-id="{{ produit.documentId }}">
+                Ajouter au panier
+            </button>
+
+            <ul class="product-promises">
+                <li>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+                    Livraison offerte dès 50 €
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                    Retrait gratuit en boutique
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg>
+                    Textures sélectionnées avec soin
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% if suggestions is not empty %}
+    <section class="products-section">
+        <div class="section-heading reveal">
+            <span class="eyebrow">À découvrir</span>
+            <h2>Vous aimerez aussi</h2>
+        </div>
+        <div class="products">
+            {% for produit in suggestions %}
+                {{ include('produit/_carte.html.twig', {delai: loop.index0 * 90}) }}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

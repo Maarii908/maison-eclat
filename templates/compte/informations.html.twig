@@ -1,0 +1,43 @@
+{% extends 'compte/_layout.html.twig' %}
+
+{% block title %}Mes informations — Maison Éclat{% endblock %}
+
+{% block compte %}
+    <div class="account-hello">
+        <span class="eyebrow">Profil</span>
+        <h1>Mes informations</h1>
+        <p>Votre adresse sert à pré-remplir vos prochaines commandes.</p>
+    </div>
+
+    <section class="panel">
+        <h2 class="panel-title">Coordonnées &amp; adresse</h2>
+        {{ form_start(infos, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+            <div class="form-row">
+                {{ form_row(infos.prenom) }}
+                {{ form_row(infos.nom) }}
+            </div>
+            <div class="form-row">
+                {{ form_row(infos.email) }}
+                {{ form_row(infos.telephone) }}
+            </div>
+            {{ form_row(infos.adresse) }}
+            <div class="form-row">
+                {{ form_row(infos.codePostal) }}
+                {{ form_row(infos.ville) }}
+            </div>
+            <button type="submit" class="button">Enregistrer</button>
+        {{ form_end(infos) }}
+    </section>
+
+    <section class="panel" id="mot-de-passe">
+        <h2 class="panel-title">Mot de passe</h2>
+        {{ form_start(motDePasse, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+            {{ form_row(motDePasse.actuel) }}
+            <div class="form-row">
+                {{ form_row(motDePasse.nouveau.first) }}
+                {{ form_row(motDePasse.nouveau.second) }}
+            </div>
+            <button type="submit" class="button">Changer mon mot de passe</button>
+        {{ form_end(motDePasse) }}
+    </section>
+{% endblock %}

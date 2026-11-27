@@ -1,0 +1,50 @@
+<div class="order-detail">
+    <ul class="order-lines">
+        {% for ligne in commande.lignes %}
+            <li>
+                {% if ligne.image %}
+                    <img src="{{ ligne.image starts with 'http' ? ligne.image : strapi_public_url ~ ligne.image }}" alt="" loading="lazy">
+                {% else %}
+                    <span class="order-lines-vide" aria-hidden="true"></span>
+                {% endif %}
+                <span class="order-lines-name">
+                    <strong>{{ ligne.titre }}</strong>
+                    <span>{{ ligne.quantite }} × {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €</span>
+                </span>
+                <span>{{ ligne.sousTotal|number_format(2, ',', ' ') }} €</span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <dl class="summary-lines">
+        <div><dt>Sous-total</dt><dd>{{ commande.sousTotal|number_format(2, ',', ' ') }} €</dd></div>
+        <div><dt>{{ commande.modeLivraisonLibelle }}</dt><dd>{{ commande.fraisLivraison == 0 ? 'Offerte' : commande.fraisLivraison|number_format(2, ',', ' ') ~ ' €' }}</dd></div>
+    </dl>
+    <div class="summary-total"><span>Total</span><span>{{ commande.total|number_format(2, ',', ' ') }} €</span></div>
+
+    <div class="order-info">
+        <div>
+            <h3>{{ commande.modeLivraison == 'retrait' ? 'Retrait' : 'Livraison' }}</h3>
+            <p>
+                {{ commande.nomLivraison }}<br>
+                {% if commande.modeLivraison == 'retrait' %}
+                    En boutique Maison Éclat
+                {% else %}
+                    {{ commande.adresseLivraison }}<br>
+                    {{ commande.codePostalLivraison }} {{ commande.villeLivraison }}
+                {% endif %}
+                {% if commande.telephone %}<br>{{ commande.telephone }}{% endif %}
+            </p>
+        </div>
+        <div>
+            <h3>Paiement</h3>
+            <p>{{ commande.modePaiementLibelle }}</p>
+        </div>
+        {% if commande.note %}
+            <div>
+                <h3>Votre mot</h3>
+                <p>{{ commande.note|nl2br }}</p>
+            </div>
+        {% endif %}
+    </div>
+</div>

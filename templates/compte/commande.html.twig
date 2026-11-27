@@ -1,0 +1,31 @@
+{% extends 'compte/_layout.html.twig' %}
+
+{% block title %}Commande {{ commande.reference }} — Maison Éclat{% endblock %}
+
+{% block compte %}
+    <a class="text-link" href="{{ path('compte_commandes') }}">← Toutes mes commandes</a>
+
+    <div class="account-hello account-hello--row">
+        <div>
+            <span class="eyebrow">Passée le {{ commande.creeLe|format_datetime('long', 'short', locale: 'fr') }}</span>
+            <h1>Commande {{ commande.reference }}</h1>
+        </div>
+        {{ include('compte/_statut.html.twig') }}
+    </div>
+
+    {% set etapes = ['en_preparation', 'expediee', 'livree'] %}
+    {% if commande.statut != 'annulee' %}
+        {% set position = {en_preparation: 0, expediee: 1, livree: 2}[commande.statut] ?? 0 %}
+        <ol class="tracking" aria-label="Suivi de la commande">
+            {% for code in etapes %}
+                <li class="{{ loop.index0 <= position ? 'is-done' : '' }}">
+                    <span class="tracking-dot"></span>{{ constant('App\\Entity\\Commande::STATUTS')[code] }}
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+    <div class="panel">
+        {{ include('compte/_commande_detail.html.twig') }}
+    </div>
+{% endblock %}
